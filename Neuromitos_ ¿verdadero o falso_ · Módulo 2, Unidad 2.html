@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Neuromitos: ¿verdadero o falso? · Unidad 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..800&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F7EDCF; --surface:#FFF8E6; --ink:#2E2D2A; --muted:#6B6A5E;
+  --lila:#C8B5DB; --lila-soft:#E6DCEF; --lila-ink:#6E4F99; --oliva:#7B7F68; --oliva-soft:#DCDDCF; --amarillo:#F2BB3F;
+  --line:#E4D7AE; --focus:#6E4F99;
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#22211D; --surface:#2D2B26; --ink:#F3EBD3; --muted:#BDB59C;
+    --lila:#5C4A78; --lila-soft:#3B3347; --lila-ink:#CDB8EA; --oliva:#A4A88F; --oliva-soft:#3E4036; --amarillo:#F2BB3F;
+    --line:#45423A; --focus:#CDB8EA; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#22211D; --surface:#2D2B26; --ink:#F3EBD3; --muted:#BDB59C;
+  --lila:#5C4A78; --lila-soft:#3B3347; --lila-ink:#CDB8EA; --oliva:#A4A88F; --oliva-soft:#3E4036; --amarillo:#F2BB3F;
+  --line:#45423A; --focus:#CDB8EA; color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: inherit }
+html { scroll-padding-top: env(safe-area-inset-top, 0px) }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: "Work Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1rem; line-height: 1.55; -webkit-font-smoothing: antialiased;
+}
+main { max-width: 40rem; margin: 0 auto; padding: 1.5rem 1.25rem 3rem }
+h1, h2, .stmt, .callout strong { font-family: "Fraunces", Georgia, "Times New Roman", serif; font-optical-sizing: auto }
+h1 { font-size: clamp(2rem, 6.5vw, 2.75rem); line-height: 1.05; font-weight: 600; margin: .35rem 0 1rem; letter-spacing: -.015em }
+h2 { font-size: 1.45rem; line-height: 1.2; font-weight: 600; margin: 0 0 .75rem; letter-spacing: -.01em }
+p { margin: 0 0 1rem; max-width: 36em }
+.tag { display: inline-block; background: var(--lila); color: var(--ink); font-weight: 600; font-size: .8rem; padding: .35rem .85rem; border-radius: 999px; letter-spacing: .02em }
+.muted { color: var(--muted) }
+.panel { background: var(--surface); border-radius: 20px; padding: 1.5rem; margin-top: 1.25rem }
+button { font: inherit; cursor: pointer }
+.btn { background: var(--ink); color: var(--bg); border: 0; border-radius: 999px; padding: .85rem 1.5rem; font-weight: 600; font-size: 1rem; transition: transform .08s }
+.btn:active { transform: scale(.98) }
+.btn.secondary { background: transparent; color: var(--ink); border: 2px solid var(--ink) }
+.btn:disabled { opacity: .35; cursor: not-allowed }
+button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px }
+.row { display: flex; gap: .75rem; flex-wrap: wrap; align-items: center }
+
+.trail { margin: 1rem 0 .25rem; height: 28px }
+.trail svg { width: 100%; height: 28px; overflow: visible }
+.count { font-size: .9rem; color: var(--muted); font-weight: 500 }
+.stmt { font-size: 1.45rem; line-height: 1.35; font-weight: 500; margin: .25rem 0 1.5rem; letter-spacing: -.005em }
+
+.vf { display: grid; grid-template-columns: repeat(3, 1fr); gap: .55rem }
+.vf button {
+  background: var(--bg); color: var(--ink); border: 2px solid var(--line); border-radius: 16px;
+  padding: 1rem .5rem; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: .45rem;
+  transition: border-color .15s, background .15s;
+}
+.vf .ico { width: 2.1rem; height: 2.1rem; border-radius: 50%; display: grid; place-items: center; border: 2px solid var(--oliva); font-size: 1.1rem; line-height: 1 }
+.vf button[aria-pressed="true"] { border-color: var(--lila-ink); background: var(--lila) }
+.vf button[aria-pressed="true"] .ico { background: var(--amarillo); border-color: var(--ink); color: #2E2D2A }
+
+.nav { margin-top: 1.25rem; justify-content: space-between }
+.link { background: none; border: 0; color: var(--ink); font-weight: 500; text-decoration: underline; padding: .5rem 0 }
+
+.resumen { display: grid; grid-template-columns: repeat(3, 1fr); gap: .55rem; margin: .5rem 0 1.25rem }
+.resumen div { background: var(--surface); border-radius: 16px; padding: .9rem .75rem; text-align: center }
+.resumen b { display: block; font-family: "Fraunces", Georgia, serif; font-size: 2rem; line-height: 1; font-weight: 600; margin-bottom: .25rem }
+.resumen span { font-size: .9rem; color: var(--muted); font-weight: 500 }
+
+.lista { list-style: none; padding: 0; margin: 0 }
+.lista li { display: flex; gap: .9rem; justify-content: space-between; align-items: flex-start; padding: .75rem 0; border-bottom: 1px solid var(--line) }
+.lista li:last-child { border-bottom: 0 }
+.lista .txt { font-weight: 500 }
+.lista .n { color: var(--muted); font-variant-numeric: tabular-nums; margin-right: .35rem }
+.chip { flex: none; font-size: .82rem; font-weight: 600; padding: .2rem .7rem; border-radius: 999px; white-space: nowrap }
+.chip.v { background: var(--lila) }
+.chip.f { background: var(--oliva-soft) }
+.chip.ns { background: transparent; border: 2px dashed var(--oliva) }
+.lista li.marcada .txt::after { content: ""; }
+
+.callout { border-left: 6px solid var(--amarillo); padding: .25rem 0 .25rem 1rem; margin: 1.25rem 0 }
+.callout.lila { border-color: var(--lila-ink) }
+.callout strong { display: block; margin-bottom: .2rem; font-weight: 600; font-size: 1.05rem }
+
+.toast { font-size: .9rem; color: var(--muted); min-height: 1.4em }
+[hidden] { display: none !important }
+@media (prefers-reduced-motion: no-preference){ .trail circle { transition: cx .35s ease, r .35s ease } }
+</style>
+</head>
+<body>
+<main>
+
+  <section id="inicio">
+    <span class="tag">Unidad 2 · Lección 2.1</span>
+    <h1>Neuromitos: ¿verdadero o falso?</h1>
+    <p>Vas a leer 10 afirmaciones sobre el cerebro y el aprendizaje que circulan mucho entre docentes. Para cada una, marca si crees que es verdadera, falsa, o si no lo sabes.</p>
+    <p class="muted">Responde con lo que piensas hoy, sin buscar. No vas a ver la respuesta correcta ahora: al cerrar la unidad volverás a estas mismas respuestas y las contrastarás con la evidencia.</p>
+    <div class="row" style="margin-top:1.5rem">
+      <button class="btn" id="empezar">Empezar</button>
+      <button class="btn secondary" id="retomar" hidden>Ver mis respuestas guardadas</button>
+    </div>
+    <p class="muted" style="margin-top:1rem;font-size:.9rem">Toma unos 5 minutos.</p>
+  </section>
+
+  <section id="cuestionario" hidden>
+    <div class="trail" aria-hidden="true"><svg id="trail-svg" viewBox="0 0 300 28" preserveAspectRatio="none"></svg></div>
+    <div class="count" id="count" aria-live="polite"></div>
+    <div class="panel">
+      <p class="stmt" id="stmt"></p>
+      <div class="vf" id="vf" role="group" aria-labelledby="stmt"></div>
+      <div class="row nav">
+        <button class="link" id="back">Anterior</button>
+        <button class="btn" id="next" disabled>Siguiente</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="resultado" hidden>
+    <span class="tag">Tus respuestas quedaron guardadas</span>
+    <h1>Así piensas hoy sobre el cerebro</h1>
+    <p class="muted">Todavía no sabes cuáles son mitos y cuáles son hallazgos sólidos. Eso es intencional.</p>
+
+    <div class="resumen" id="resumen"></div>
+
+    <div class="panel">
+      <h2>Tus respuestas</h2>
+      <ul class="lista" id="lista"></ul>
+    </div>
+
+    <div class="callout" id="siguiente"></div>
+
+    <div class="callout lila">
+      <strong>Una pregunta para llevarte</strong>
+      ¿De dónde viene lo que sabes sobre el cerebro? Piensa en una afirmación de esta lista: ¿dónde la escuchaste por primera vez?
+    </div>
+
+    <div class="panel">
+      <h2>Antes de seguir</h2>
+      <p style="margin-bottom:0">Copia tus respuestas o toma una captura de pantalla. Las vas a necesitar en la tarea <strong>Contraste con mi creencia</strong>, al cierre de esta lección.</p>
+    </div>
+
+    <div class="row" style="margin-top:1.25rem">
+      <button class="btn" id="copiar">Copiar mis respuestas</button>
+      <button class="btn secondary" id="rehacer">Responder de nuevo</button>
+    </div>
+    <p class="toast" id="toast" aria-live="polite"></p>
+  </section>
+
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var AFIRMACIONES = [
+    "Usamos solo el 10% de nuestro cerebro.",
+    "El estrés crónico afecta negativamente la atención y la memoria.",
+    "Los estudiantes aprenden mejor cuando se les enseña según su estilo de aprendizaje preferido (visual, auditivo o kinestésico).",
+    "El cerebro sigue cambiando con la experiencia durante toda la vida, también en la adultez.",
+    "Hay personas de «hemisferio izquierdo» (más lógicas) y de «hemisferio derecho» (más creativas), y eso explica cómo aprenden.",
+    "Los niños se vuelven más inquietos y menos atentos después de consumir bebidas o alimentos con azúcar.",
+    "Dormir bien ayuda a consolidar en la memoria lo que se aprendió durante el día.",
+    "Hacer ejercicios cortos de coordinación (como cruzar brazos y piernas) mejora la integración entre los hemisferios y prepara para aprender.",
+    "Intentar recordar lo aprendido (por ejemplo, responder preguntas sin mirar) fortalece más la memoria que volver a leer el material.",
+    "Si un niño no recibe la estimulación adecuada antes de los 3 años, hay aprendizajes que ya no podrá lograr."
+  ];
+
+  var OPCIONES = [
+    { valor: "v", texto: "Verdadero", ico: "✓" },
+    { valor: "f", texto: "Falso", ico: "✕" },
+    { valor: "ns", texto: "No sé", ico: "?" }
+  ];
+  var ETIQUETA = { v: "Verdadero", f: "Falso", ns: "No sé" };
+  var ALMACEN = "m2u2-neuromitos-v1";
+
+  var respuestas = new Array(AFIRMACIONES.length).fill(null);
+  var actual = 0;
+
+  function nodo(id) { return document.getElementById(id); }
+
+  function mostrar(seccion) {
+    ["inicio", "cuestionario", "resultado"].forEach(function (id) { nodo(id).hidden = id !== seccion; });
+    window.scrollTo({ top: 0 });
+  }
+
+  function guardar() {
+    try { localStorage.setItem(ALMACEN, JSON.stringify({ respuestas: respuestas.slice(), fecha: new Date().toISOString() })); } catch (e) {}
+  }
+
+  function cargar() {
+    try {
+      var raw = localStorage.getItem(ALMACEN);
+      if (!raw) return null;
+      var d = JSON.parse(raw);
+      if (d && Array.isArray(d.respuestas) && d.respuestas.length === AFIRMACIONES.length &&
+          d.respuestas.every(function (r) { return r === "v" || r === "f" || r === "ns"; })) return d.respuestas;
+    } catch (e) {}
+    return null;
+  }
+
+  function dibujarCamino() {
+    var total = AFIRMACIONES.length, paso = 288 / (total - 1), puntos = [];
+    for (var k = 0; k < total; k++) puntos.push([6 + k * paso, 14 - Math.sin((k / (total - 1)) * Math.PI * 2) * 6]);
+    var trazo = puntos.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(2) + " " + p[1].toFixed(2); }).join(" ");
+    var html = '<path d="' + trazo + '" fill="none" stroke="var(--oliva)" stroke-width="2" stroke-dasharray="5 5" stroke-linejoin="round"/>';
+    puntos.forEach(function (p, k) {
+      var relleno = k === actual ? "var(--amarillo)" : (respuestas[k] !== null ? "var(--lila-ink)" : "var(--surface)");
+      html += '<circle cx="' + p[0].toFixed(2) + '" cy="' + p[1].toFixed(2) + '" r="' + (k === actual ? 6 : 4) + '" fill="' + relleno + '" stroke="var(--oliva)" stroke-width="1.5"/>';
+    });
+    nodo("trail-svg").innerHTML = html;
+  }
+
+  function pintarPregunta() {
+    nodo("count").textContent = "Afirmación " + (actual + 1) + " de " + AFIRMACIONES.length;
+    nodo("stmt").textContent = AFIRMACIONES[actual];
+    nodo("vf").innerHTML = OPCIONES.map(function (o) {
+      return '<button type="button" data-valor="' + o.valor + '" aria-pressed="' + (respuestas[actual] === o.valor) + '">' +
+        '<span class="ico" aria-hidden="true">' + o.ico + '</span>' + o.texto + '</button>';
+    }).join("");
+    nodo("next").disabled = respuestas[actual] === null;
+    nodo("next").textContent = actual === AFIRMACIONES.length - 1 ? "Terminar" : "Siguiente";
+    nodo("back").style.visibility = actual === 0 ? "hidden" : "visible";
+    dibujarCamino();
+  }
+
+  nodo("vf").addEventListener("click", function (ev) {
+    var btn = ev.target.closest("button[data-valor]");
+    if (!btn) return;
+    respuestas[actual] = btn.dataset.valor;
+    var todos = nodo("vf").querySelectorAll("button");
+    for (var j = 0; j < todos.length; j++) todos[j].setAttribute("aria-pressed", "false");
+    btn.setAttribute("aria-pressed", "true");
+    nodo("next").disabled = false;
+    dibujarCamino();
+  });
+
+  nodo("next").addEventListener("click", function () {
+    if (respuestas[actual] === null) return;
+    if (actual < AFIRMACIONES.length - 1) { actual++; pintarPregunta(); }
+    else { guardar(); verResultado(); }
+  });
+  nodo("back").addEventListener("click", function () { if (actual > 0) { actual--; pintarPregunta(); } });
+
+  function verResultado(lista) {
+    if (lista) respuestas = lista.slice();
+    var cuenta = { v: 0, f: 0, ns: 0 };
+    respuestas.forEach(function (r) { cuenta[r]++; });
+
+    nodo("resumen").innerHTML =
+      '<div><b>' + cuenta.v + '</b><span>Verdadero</span></div>' +
+      '<div><b>' + cuenta.f + '</b><span>Falso</span></div>' +
+      '<div><b>' + cuenta.ns + '</b><span>No sé</span></div>';
+
+    var lista = nodo("lista");
+    lista.innerHTML = "";
+    AFIRMACIONES.forEach(function (texto, k) {
+      var li = document.createElement("li");
+      var t = document.createElement("span");
+      t.className = "txt";
+      t.innerHTML = '<span class="n">' + (k + 1) + '.</span>';
+      t.appendChild(document.createTextNode(texto));
+      var chip = document.createElement("span");
+      chip.className = "chip " + respuestas[k];
+      chip.textContent = ETIQUETA[respuestas[k]];
+      li.appendChild(t);
+      li.appendChild(chip);
+      lista.appendChild(li);
+    });
+
+    var candidatas = cuenta.v + cuenta.ns;
+    nodo("siguiente").innerHTML = '<strong>Lo que viene</strong>' +
+      (candidatas >= 2
+        ? 'Marcaste ' + candidatas + ' afirmaciones como «verdadero» o «no sé». Después de la lectura <em>Mitos que se sienten verdad</em>, elegirás dos de ellas y revisarás qué dice la evidencia y qué significa para tu aula.'
+        : 'Marcaste casi todo como falso. Después de la lectura <em>Mitos que se sienten verdad</em>, elige dos afirmaciones de las que estés menos seguro y revisa qué dice la evidencia y qué significa para tu aula.');
+
+    mostrar("resultado");
+  }
+
+  function reiniciar() {
+    respuestas = new Array(AFIRMACIONES.length).fill(null);
+    actual = 0;
+    pintarPregunta();
+    mostrar("cuestionario");
+  }
+
+  nodo("empezar").addEventListener("click", reiniciar);
+  nodo("rehacer").addEventListener("click", reiniciar);
+  nodo("retomar").addEventListener("click", function () { var d = cargar(); if (d) verResultado(d); });
+
+  nodo("copiar").addEventListener("click", async function () {
+    var texto = "Mis respuestas · Neuromitos (Unidad 2)\n" + AFIRMACIONES.map(function (a, k) {
+      return (k + 1) + ". " + a + " → " + ETIQUETA[respuestas[k]];
+    }).join("\n");
+    try {
+      await navigator.clipboard.writeText(texto);
+      nodo("toast").textContent = "Respuestas copiadas. Pégalas en tu cuaderno o en la tarea Contraste con mi creencia.";
+    } catch (e) {
+      nodo("toast").textContent = "No se pudo copiar. Toma una captura de pantalla de tus respuestas.";
+    }
+  });
+
+  if (cargar()) nodo("retomar").hidden = false;
+})();
+</script>
+</body>
+</html>
